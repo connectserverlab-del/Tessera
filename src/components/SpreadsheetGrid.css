@@ -1,0 +1,245 @@
+/**
+ * SpreadsheetGrid.css
+ * Co-located polish for the grid: trustworthy error cells, an empty-sheet hint,
+ * column-resize affordances, and a clearer active-cell focus ring.
+ *
+ * Owns only NEW rules. Never redefines the base .cell / .col-header / .grid-wrapper
+ * geometry that lives in src/App.css (shell agent's file).
+ */
+
+/* ===== Error cells ===== */
+/* A failed formula renders a compact "#ERROR!" badge (full message in title=),
+ * never a raw exception. Red reads clearly on every (light) theme background. */
+.cell-content.cell-error {
+  color: #c0392b;
+  font-weight: 600;
+  cursor: help;
+}
+
+/* ===== Column resize handle ===== */
+.spreadsheet-grid .col-header {
+  /* keep label and handle on one line; th is already position: sticky, which
+   * is a positioned containing block for the absolute handle below. */
+  white-space: nowrap;
+}
+
+.col-label {
+  pointer-events: none;
+}
+
+.col-resize-handle {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  width: 7px;
+  height: 100%;
+  cursor: col-resize;
+  z-index: 4;
+  /* invisible until hovered so the header stays clean */
+  background: transparent;
+  touch-action: none;
+}
+
+.col-resize-handle::after {
+  content: '';
+  position: absolute;
+  top: 15%;
+  right: 3px;
+  width: 2px;
+  height: 70%;
+  background: transparent;
+  border-radius: 1px;
+  transition: background-color 0.12s ease;
+}
+
+.col-resize-handle:hover::after,
+.spreadsheet-grid .col-header.resizing .col-resize-handle::after {
+  background: var(--cell-selected);
+}
+
+/* While a drag is in flight, force the resize cursor everywhere and stop the
+ * pointer from selecting text as it sweeps across the sheet. */
+.spreadsheet-container.resizing-col,
+.spreadsheet-container.resizing-col * {
+  cursor: col-resize !important;
+  user-select: none;
+}
+
+/* ===== Active-cell focus ring ===== */
+/* The container holds keyboard focus; surface that on the selected cell so a
+ * keyboard user can always see where input will land. Additive box-shadow —
+ * does not fight the existing .cell.selected outline in App.css. */
+.spreadsheet-container:focus-visible .cell.selected {
+  box-shadow: 0 0 0 2px var(--cell-selected), 0 0 0 4px rgba(33, 115, 70, 0.25);
+}
+
+/* ===== Empty-sheet hint ===== */
+.grid-empty-hint {
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 420px;
+  padding: 18px 22px;
+  text-align: center;
+  border: 1px dashed var(--button-border);
+  border-radius: 10px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.9;
+}
+
+.grid-empty-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.grid-empty-sub {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.grid-empty-sub code,
+.grid-empty-sub kbd {
+  font-family: 'Consolas', 'SFMono-Regular', ui-monospace, monospace;
+  font-size: 0.8rem;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--button-bg, rgba(0, 0, 0, 0.05));
+  border: 1px solid var(--button-border);
+  color: var(--text-primary);
+}
+
+/* ===== Ctrl+F Find bar ===== */
+/* Anchor the absolutely-positioned Find bar to the grid container. Additive —
+ * the sticky grid headers scroll within .grid-wrapper, not this element. */
+.spreadsheet-container {
+  position: relative;
+}
+
+.find-bar {
+  position: absolute;
+  top: 44px;
+  right: 18px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  background: var(--bg-secondary, #fff);
+  border: 1px solid var(--button-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+}
+
+.find-input {
+  width: 180px;
+  padding: 4px 8px;
+  border: 1px solid var(--button-border);
+  border-radius: 5px;
+  background: var(--cell-bg, #fff);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+
+.find-input:focus {
+  outline: 2px solid var(--cell-selected, #217346);
+  outline-offset: -1px;
+}
+
+.find-count {
+  min-width: 62px;
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.find-bar .find-nav,
+.find-bar .find-close {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  border-radius: 5px;
+  width: 24px;
+  height: 24px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.find-bar .find-nav:hover:not(:disabled),
+.find-bar .find-close:hover {
+  background: var(--button-bg, rgba(0, 0, 0, 0.06));
+}
+
+.find-bar .find-nav:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ===== Right-click context menu ===== */
+.grid-context-menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 200px;
+  padding: 4px;
+  background: var(--bg-secondary, #fff);
+  border: 1px solid var(--button-border);
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+.grid-context-menu .cm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.grid-context-menu .cm-item:hover:not(:disabled),
+.grid-context-menu .cm-item:focus-visible {
+  background: var(--cell-selected, #217346);
+  color: #fff;
+  outline: none;
+}
+
+.grid-context-menu .cm-item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.grid-context-menu .cm-key {
+  font-size: 0.72rem;
+  opacity: 0.6;
+  font-family: 'Consolas', 'SFMono-Regular', ui-monospace, monospace;
+}
+
+.grid-context-menu .cm-item:hover:not(:disabled) .cm-key {
+  opacity: 0.85;
+}
+
+.grid-context-menu .cm-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--button-border);
+}

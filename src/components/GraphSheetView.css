@@ -1,0 +1,137 @@
+/* Dedicated host so the graph sheet does NOT inherit the .workspace grid
+   (2fr 1fr), whose fr column grows to the canvas's min-content and drives the
+   runaway. This is a plain flex box that fills the shell's vertical slot and
+   pins its child to the viewport-bounded width. */
+.graph-sheet-host {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.graph-sheet {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding: 12px;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.graph-sheet__bar {
+  display: flex;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.graph-sheet__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border, #d0d0d5);
+  border-radius: 8px;
+  background: var(--panel-bg, #fff);
+  color: inherit;
+  font: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+}
+
+.graph-sheet__input:focus-visible {
+  outline: 2px solid var(--accent, #3b82f6);
+  outline-offset: 1px;
+}
+
+.graph-sheet__error {
+  flex: 0 0 auto;
+  color: #dc2626;
+  font-size: 13px;
+  padding: 2px 4px;
+}
+
+.graph-sheet__plots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.graph-sheet__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--border, #d0d0d5);
+  border-radius: 999px;
+  background: var(--panel-bg, #fff);
+  font-size: 12px;
+  max-width: 100%;
+}
+
+.graph-sheet__chip code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 340px;
+}
+
+.graph-sheet__chip-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.graph-sheet__chip-remove {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  opacity: 0.6;
+  padding: 0 2px;
+}
+
+.graph-sheet__chip-remove:hover {
+  opacity: 1;
+}
+
+/* Fixed height, not flex: GraphCanvas drives its own height via a
+   ResizeObserver on this element, so a flexible height that depends on the
+   canvas would feed back into an endless resize loop. A stable box breaks it. */
+.graph-sheet__canvas {
+  flex: none;
+  height: min(64vh, 620px);
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border, #e0e0e5);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Pin the graph to the container width. GraphCanvas measures its own parent to
+   size the canvas; if that parent is content-sized it grows with the canvas
+   (an unbounded feedback loop — the graph "runs away"). Making the container
+   fill this fixed-width box anchors the measurement so it stays put. */
+.graph-sheet__canvas > .graph-container {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.graph-sheet__hint {
+  flex: 0 0 auto;
+  font-size: 13px;
+  color: var(--text-dim, #6b7280);
+  padding: 4px 2px;
+}
+
+.graph-sheet__hint code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}

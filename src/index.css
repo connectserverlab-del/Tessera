@@ -1,0 +1,25 @@
+:root {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  /* Theme-aware so the body (visible behind overscroll / short content)
+     matches the active theme instead of a fixed light color. Falls back to
+     the previous value before App.css theme variables resolve. */
+  color: var(--text-primary, rgba(0, 0, 0, 0.87));
+  background: var(--bg-primary, #f2f3f8);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}

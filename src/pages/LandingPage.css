@@ -1,18 +1,40 @@
 /**
- * Tessera landing page styles. Consumes the shared Lumina Suite tokens
- * (src/styles/lumina-tokens.css). Everything is scoped under `.tessera-landing`
- * so it never touches the editor's own theme.
+ * Tessera landing page — Apple-style glassmorphism skin.
+ *
+ * Same markup/classes as before; this restyles the scope to a light, airy
+ * frosted-glass aesthetic (visionOS): pastel gradient-mesh background,
+ * translucent blurred cards, pill buttons. The product apps keep the dark
+ * Lumina Suite theme — glass is the marketing/landing standard.
  */
 
 .tessera-landing {
+  /* Re-map the scoped suite tokens to a light glass palette. */
+  --suite-bg: #eef1fb;
+  --suite-surface: rgba(255, 255, 255, 0.55);
+  --suite-surface-2: rgba(255, 255, 255, 0.38);
+  --suite-border: rgba(255, 255, 255, 0.7);
+  --suite-border-strong: rgba(20, 20, 40, 0.12);
+  --suite-text: #1d1d1f;
+  --suite-text-dim: #52525f;
+  --suite-text-faint: #86868b;
+  --glass-blur: saturate(180%) blur(20px);
+  --glass-shadow: 0 8px 32px rgba(30, 30, 60, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
   min-height: 100vh;
-  background: var(--suite-bg);
   color: var(--suite-text);
   font-family: var(--font-ui);
   font-size: var(--fs-body);
   line-height: 1.6;
   font-feature-settings: 'tnum' 1;
   overflow-x: hidden;
+  /* Soft pastel gradient mesh — the Apple-glass canvas. */
+  background:
+    radial-gradient(40% 50% at 12% 18%, rgba(120, 160, 255, 0.45), transparent 70%),
+    radial-gradient(45% 55% at 88% 12%, rgba(255, 190, 150, 0.40), transparent 72%),
+    radial-gradient(50% 60% at 78% 88%, rgba(170, 140, 255, 0.42), transparent 72%),
+    radial-gradient(45% 55% at 20% 92%, rgba(140, 220, 220, 0.38), transparent 72%),
+    #eef1fb;
+  background-attachment: fixed;
 }
 
 .tessera-landing a {
@@ -24,37 +46,40 @@
   color: var(--product-accent);
 }
 
-/* ---- Buttons ---- */
+/* ---- Buttons: pill-shaped, glass ---- */
 .tl-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: var(--sp-3) var(--sp-6);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   font-size: var(--fs-sm);
   font-weight: 600;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
 }
 .tl-btn-primary {
   background: var(--product-accent);
-  color: var(--product-accent-contrast);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -6px var(--product-accent);
 }
 .tl-btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: var(--elev-accent-glow);
+  box-shadow: 0 10px 26px -6px var(--product-accent);
 }
 .tl-btn-secondary {
-  background: transparent;
-  border-color: var(--suite-border-strong);
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-color: var(--suite-border);
   color: var(--suite-text);
 }
 .tl-btn-secondary:hover {
-  background: var(--suite-surface-2);
+  background: rgba(255, 255, 255, 0.72);
 }
 
-/* ---- Top bar ---- */
+/* ---- Top bar: frosted glass ---- */
 .tl-topbar {
   display: flex;
   align-items: center;
@@ -63,8 +88,9 @@
   border-bottom: 1px solid var(--suite-border);
   position: sticky;
   top: 0;
-  background: rgba(15, 16, 20, 0.85);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   z-index: 10;
 }
 .tl-wordmark {
@@ -149,11 +175,14 @@
   justify-content: center;
   margin-bottom: var(--sp-12);
 }
+/* Hero visual — a big frosted glass panel. */
 .tl-hero-visual {
   border: 1px solid var(--suite-border);
   border-radius: var(--radius-lg);
-  background: var(--suite-surface);
-  box-shadow: var(--elev-1);
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
   padding: var(--sp-6);
   max-width: 720px;
   margin: 0 auto;
@@ -163,27 +192,27 @@
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 2px;
-  background: var(--suite-border);
+  background: rgba(255, 255, 255, 0.35);
   border: 1px solid var(--suite-border);
   border-radius: var(--radius-sm);
   overflow: hidden;
 }
 .tl-mock-cell {
   height: 34px;
-  background: var(--suite-surface-2);
+  background: rgba(255, 255, 255, 0.45);
 }
 .tl-mock-curve {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(120% 80% at 10% 90%, transparent 60%, var(--product-accent-soft) 61%),
+    radial-gradient(120% 80% at 10% 90%, transparent 60%, var(--product-accent) 61%),
     linear-gradient(120deg, transparent, transparent);
   mask: linear-gradient(120deg, transparent 8%, black 40%, transparent 78%);
-  opacity: 0.9;
+  opacity: 0.5;
   pointer-events: none;
 }
 
-/* ---- Suite strip ---- */
+/* ---- Suite strip: frosted glass cards ---- */
 .tl-suite-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -196,13 +225,16 @@
   gap: var(--sp-2);
   padding: var(--sp-6);
   background: var(--suite-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   border: 1px solid var(--suite-border);
   border-radius: var(--radius-lg);
-  transition: border-color 120ms ease, transform 120ms ease;
+  box-shadow: var(--glass-shadow);
+  transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
 }
 .tl-suite-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--product-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(30, 30, 60, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 .tl-suite-card.is-self {
   border-color: var(--product-accent);
@@ -226,7 +258,7 @@
   margin-top: var(--sp-2);
   align-self: flex-start;
   font-size: var(--fs-xs);
-  color: var(--product-accent-contrast);
+  color: #ffffff;
   background: var(--product-accent);
   padding: 2px var(--sp-2);
   border-radius: var(--radius-full);
@@ -277,8 +309,11 @@
   border-radius: var(--radius-lg);
   border: 1px solid var(--suite-border);
   background:
-    radial-gradient(80% 60% at 30% 20%, var(--product-accent-soft), transparent 70%),
+    radial-gradient(80% 60% at 30% 20%, rgba(255, 255, 255, 0.6), transparent 70%),
     var(--suite-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
 }
 
 /* ---- Integration callout ---- */

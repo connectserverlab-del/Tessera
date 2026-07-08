@@ -9,6 +9,7 @@ import { SheetTabs } from './SheetTabs';
 import { GraphSheetView } from './GraphSheetView';
 import { ShareButton } from './ShareButton';
 import { WelcomeOverlay } from './WelcomeOverlay';
+import { CommandPalette } from './CommandPalette';
 import { useAccelStore } from '../store/accel-store';
 import { isCloudEnabled } from '../lib/supabase';
 import radixLogo from '../assets/radix-logo.png';
@@ -117,6 +118,7 @@ export function EditorShell() {
 
   return (
     <div className="excel-shell">
+      <CommandPalette />
       {!isReadOnly && <WelcomeOverlay />}
       <div className="title-bar">
         <div className="title-bar__left">

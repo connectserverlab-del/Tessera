@@ -1,0 +1,109 @@
+/* Command Palette — modern ⌘K overlay, themed via the app's CSS variables. */
+
+.cmdk-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+  z-index: 1000;
+  animation: cmdk-fade 120ms ease;
+}
+
+@keyframes cmdk-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cmdk-panel {
+  width: min(560px, 92vw);
+  max-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-secondary, #ffffff);
+  color: var(--text-primary, #202124);
+  border: 1px solid var(--border-color, #d9d9d9);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  animation: cmdk-pop 120ms ease;
+}
+
+@keyframes cmdk-pop {
+  from { transform: translateY(-6px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.cmdk-input {
+  border: 0;
+  border-bottom: 1px solid var(--border-color, #d9d9d9);
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  padding: 16px 18px;
+  outline: none;
+}
+.cmdk-input::placeholder {
+  color: var(--text-secondary, #5f6368);
+}
+
+.cmdk-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+}
+
+.cmdk-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.cmdk-item.is-active {
+  background: var(--cell-selected, #217346);
+  color: #ffffff;
+}
+.cmdk-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cmdk-hint {
+  font-size: 12px;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.cmdk-empty {
+  padding: 18px;
+  text-align: center;
+  color: var(--text-secondary, #5f6368);
+  font-size: 14px;
+}
+
+.cmdk-footer {
+  display: flex;
+  gap: 16px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--border-color, #d9d9d9);
+  font-size: 12px;
+  color: var(--text-secondary, #5f6368);
+}
+.cmdk-footer kbd {
+  display: inline-block;
+  min-width: 16px;
+  text-align: center;
+  padding: 1px 4px;
+  margin-right: 2px;
+  border: 1px solid var(--border-color, #d9d9d9);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 11px;
+}

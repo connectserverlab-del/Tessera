@@ -83,3 +83,51 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Glass theme — the light, Apple-visionOS "marketing / landing" standard.
+ * Apply `.theme-glass` on the same element as `.lumina-suite` to flip the
+ * scoped neutrals to a frosted-glass light palette with a blue accent (no
+ * green). Product apps keep the default dark theme; landings opt into glass.
+ * Reusable helpers: `.glass-panel` (frosted card) and `.glass-bar` (frosted
+ * sticky bar), plus `--glass-mesh` for the pastel gradient-mesh background.
+ * ------------------------------------------------------------------------- */
+.lumina-suite.theme-glass {
+  --suite-bg: #eef1fb;
+  --suite-surface: rgba(255, 255, 255, 0.55);
+  --suite-surface-2: rgba(255, 255, 255, 0.38);
+  --suite-border: rgba(255, 255, 255, 0.7);
+  --suite-border-strong: rgba(20, 20, 40, 0.12);
+  --suite-text: #1d1d1f;
+  --suite-text-dim: #52525f;
+  --suite-text-faint: #86868b;
+
+  /* Glass accent — Apple system blue (overrides any per-product accent). */
+  --product-accent: #0071e3;
+  --product-accent-soft: #d6e9ff;
+  --product-accent-contrast: #ffffff;
+
+  --glass-blur: saturate(180%) blur(20px);
+  --glass-shadow: 0 8px 32px rgba(30, 30, 60, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --glass-mesh:
+    radial-gradient(40% 50% at 12% 18%, rgba(120, 160, 255, 0.45), transparent 70%),
+    radial-gradient(45% 55% at 88% 12%, rgba(255, 190, 150, 0.40), transparent 72%),
+    radial-gradient(50% 60% at 78% 88%, rgba(170, 140, 255, 0.42), transparent 72%),
+    radial-gradient(45% 55% at 20% 92%, rgba(140, 220, 220, 0.38), transparent 72%),
+    #eef1fb;
+}
+
+/* Reusable frosted surfaces (use inside a `.theme-glass` scope). */
+.theme-glass .glass-panel {
+  background: var(--suite-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--suite-border);
+  box-shadow: var(--glass-shadow);
+}
+.theme-glass .glass-bar {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--suite-border);
+}

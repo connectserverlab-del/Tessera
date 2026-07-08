@@ -70,7 +70,7 @@ const DEEP_DIVES = [
 
 export function LandingPage() {
   return (
-    <div className="lumina-suite product-tessera tessera-landing">
+    <div className="lumina-suite product-tessera theme-glass tessera-landing">
       {/* 1. Top bar */}
       <header className="tl-topbar">
         <div className="tl-wordmark">

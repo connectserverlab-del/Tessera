@@ -7,19 +7,9 @@
  * Lumina Suite theme — glass is the marketing/landing standard.
  */
 
+/* Palette, glass vars, and the blue accent come from `.theme-glass` in the
+ * shared tokens (lumina-tokens.css) — this file only lays out the page. */
 .tessera-landing {
-  /* Re-map the scoped suite tokens to a light glass palette. */
-  --suite-bg: #eef1fb;
-  --suite-surface: rgba(255, 255, 255, 0.55);
-  --suite-surface-2: rgba(255, 255, 255, 0.38);
-  --suite-border: rgba(255, 255, 255, 0.7);
-  --suite-border-strong: rgba(20, 20, 40, 0.12);
-  --suite-text: #1d1d1f;
-  --suite-text-dim: #52525f;
-  --suite-text-faint: #86868b;
-  --glass-blur: saturate(180%) blur(20px);
-  --glass-shadow: 0 8px 32px rgba(30, 30, 60, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-
   min-height: 100vh;
   color: var(--suite-text);
   font-family: var(--font-ui);
@@ -27,13 +17,7 @@
   line-height: 1.6;
   font-feature-settings: 'tnum' 1;
   overflow-x: hidden;
-  /* Soft pastel gradient mesh — the Apple-glass canvas. */
-  background:
-    radial-gradient(40% 50% at 12% 18%, rgba(120, 160, 255, 0.45), transparent 70%),
-    radial-gradient(45% 55% at 88% 12%, rgba(255, 190, 150, 0.40), transparent 72%),
-    radial-gradient(50% 60% at 78% 88%, rgba(170, 140, 255, 0.42), transparent 72%),
-    radial-gradient(45% 55% at 20% 92%, rgba(140, 220, 220, 0.38), transparent 72%),
-    #eef1fb;
+  background: var(--glass-mesh);
   background-attachment: fixed;
 }
 
